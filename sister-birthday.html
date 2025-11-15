@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>祝我的小公主9岁生日快乐！</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffcce6, #ccf2ff, #e6ccff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .container {
+            text-align: center;
+            max-width: 800px;
+            padding: 2rem;
+            z-index: 10;
+        }
+        
+        .birthday-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            color: #ff66b3;
+            margin-bottom: 1.5rem;
+            text-shadow: 3px 3px 0px rgba(255, 102, 179, 0.2);
+            animation: pulse 2s infinite;
+        }
+        
+        .subtitle {
+            font-size: 1.8rem;
+            color: #6699ff;
+            margin-bottom: 2rem;
+        }
+        
+        .message {
+            font-size: 1.3rem;
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+        
+        .cake {
+            font-size: 5rem;
+            margin: 2rem 0;
+            animation: bounce 2s infinite;
+        }
+        
+        .balloons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .balloon {
+            font-size: 3rem;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .balloon:nth-child(2) {
+            animation-delay: 1s;
+        }
+        
+        .balloon:nth-child(3) {
+            animation-delay: 2s;
+        }
+        
+        .balloon:nth-child(4) {
+            animation-delay: 3s;
+        }
+        
+        .balloon:nth-child(5) {
+            animation-delay: 4s;
+        }
+        
+        .btn {
+            background: linear-gradient(45deg, #ff66b3, #6699ff);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 1.5rem;
+            color: #ff66b3;
+            animation: fall linear forwards;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <div class="birthday-card">
+            <h1>🎉 生日快乐！ 🎉</h1>
+            <div class="subtitle">致我最亲爱的妹妹：9岁啦！</div>
+            
+            <div class="cake">🎂</div>
+            
+            <div class="balloons">
+                <div class="balloon">🎈</div>
+                <div class="balloon">🎈</div>
+                <div class="balloon">🎈</div>
+                <div class="balloon">🎈</div>
+                <div class="balloon">🎈</div>
+            </div>
+            
+            <div class="message">
+                <p>我最可爱的小公主：</p>
+                <p>今天是你9岁的生日，愿你的每一天都像今天一样美好！</p>
+                <p>愿你永远保持那颗纯真的心，笑容如阳光般灿烂，</p>
+                <p>愿你的梦想都能实现，快乐永远伴随着你！</p>
+                <p>无论你长到多大，你永远是我心中最珍贵的小宝贝。</p>
+                <p style="margin-top: 1.5rem; font-weight: bold;">生日快乐，我的小天使！✨</p>
+            </div>
+            
+            <button class="btn" onclick="showHearts()">点击释放爱心雨 ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        // 创建飘落的爱心
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.classList.add('heart');
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.fontSize = Math.random() * 2 + 1 + 'rem';
+            heart.style.opacity = Math.random() * 0.5 + 0.5;
+            document.getElementById('hearts').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+        
+        // 显示爱心雨效果
+        function showHearts() {
+            // 先创建一些初始爱心
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    createHeart();
+                }, i * 150);
+            }
+            
+            // 然后持续创建爱心
+            const interval = setInterval(createHeart, 300);
+            
+            // 5秒后停止
+            setTimeout(() => {
+                clearInterval(interval);
+            }, 5000);
+        }
+        
+        // 页面加载时自动创建一些爱心
+        window.onload = function() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    createHeart();
+                }, i * 500);
+            }
+        };
+    </script>
+</body>
+</html>
